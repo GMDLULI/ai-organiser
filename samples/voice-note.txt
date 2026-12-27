@@ -1,0 +1,13 @@
+Summary
+Submit data science assignment, email mentor for feedback, domain already paid, Naledi may review colours.
+
+Action items
+Submit data science assignment
+No owner · 2026-12-30 · high
+“I need to submit my data science assignment on Friday, that's the big one.”
+Email mentor about feedback
+No owner · No due date · low
+“email the mentor about feedback, no rush.”
+Naledi to look at the colours
+Naledi · No due date · medium
+“Naledi said she'd maybe look at the colours if she gets time”
