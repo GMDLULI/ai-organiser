@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { ExtractionSchema, type Extraction } from "./types";
+import TaskList from "./TaskList";
+import { useTasks } from "./useTasks";
 
 export default function App() {
   const [notes, setNotes] = useState("");
   const [result, setResult] = useState<Extraction | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { tasks, addTasks, toggle, remove } = useTasks();
 
   async function organise() {
     setLoading(true);
@@ -19,7 +22,9 @@ export default function App() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      setResult(ExtractionSchema.parse(data));
+      const extraction = ExtractionSchema.parse(data);
+      setResult(extraction);
+      addTasks(extraction.actionItems);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -42,21 +47,11 @@ export default function App() {
         <section>
           <h2>Summary</h2>
           <p>{result.summary}</p>
-          <h2>Action items</h2>
-          {result.actionItems.length === 0 && <p>No action items found.</p>}
-          <ul>
-            {result.actionItems.map((item, i) => (
-              <li key={i}>
-                <strong>{item.task}</strong>
-                <div>
-                  {item.owner ?? "No owner"} · {item.dueDate ?? "No due date"} · {item.priority}
-                </div>
-                <blockquote>“{item.sourceQuote}”</blockquote>
-              </li>
-            ))}
-          </ul>
+          <p>{result.actionItems.length} action item(s) found.</p>
         </section>
       )}
+
+      <TaskList tasks={tasks} onToggle={toggle} onRemove={remove} />
     </main>
   );
 }
