@@ -1,0 +1,6 @@
+Project sync
+Sipho said the signup page is nearly done, he'll send it for review tomorrow.
+Payment bug is URGENT, customers can't check out. Lerato to fix by Thursday.
+Someone should update the docs at some point.
+We talked about a new logo but decided not to do it.
+I'll book the demo room for 15 January.
