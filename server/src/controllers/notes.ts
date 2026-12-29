@@ -5,6 +5,10 @@ import { read, write } from "../models/jsonStore.js";
 import { extract } from "../services/extraction.js";
 import { isProven } from "../services/proof.js";
 
+export async function listNotes(_req: Request, res: Response) {
+  res.json((await read()).notes.reverse());
+}
+
 export async function createNote(req: Request, res: Response) {
   const note = NoteSchema.safeParse(req.body);
   if (!note.success) {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Task } from "../../../shared/schemas";
+import { Button, Card, List, Muted } from "../pages/style/styles";
 import { getTasks, removeTask, setDone, todayDate } from "../api";
 
 type Props = {
@@ -35,24 +36,24 @@ export default function TaskList({ view, date, onLoad }: Props) {
     <>
       {error && <p role="alert">{error}</p>}
       {shown.length === 0 && <p>Nothing here.</p>}
-      <ul>
+      <List>
         {shown.map((t) => (
-          <li key={t.id}>
+          <Card key={t.id}>
             <label>
               <input type="checkbox" checked={t.done} onChange={() => change(setDone(t.id, !t.done))} />{" "}
               {t.done ? <s>{t.task}</s> : <strong>{t.task}</strong>}
             </label>
-            <div>
+            <Muted>
               {t.owner ?? "No owner"} · {t.dueDate ?? "No due date"} · {t.priority}
               {!t.done && t.dueDate && t.dueDate < todayDate() && " · Overdue"}
-            </div>
-            <blockquote>
+            </Muted>
+            <Muted>
               “{t.sourceQuote}” {t.verified ? "✓ found in your note" : "⚠ not found in your note"}
-            </blockquote>
-            <button onClick={() => change(removeTask(t.id))}>Delete</button>
-          </li>
+            </Muted>
+            <Button onClick={() => change(removeTask(t.id))}>Delete</Button>
+          </Card>
         ))}
-      </ul>
+      </List>
     </>
   );
 }

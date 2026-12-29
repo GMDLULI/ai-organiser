@@ -1,7 +1,16 @@
 import { useState } from "react";
 import type { Task } from "../../../shared/schemas";
 import { todayDate } from "../api";
+import styled from "styled-components";
+import { Button, Title } from "./style/styles";
 import TaskList from "../components/TaskList";
+
+const Month = styled.div` display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; h2 { margin: 0; } `;
+const Grid = styled.div` display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; margin-bottom: 1.5rem; span { text-align: center; color: var(--muted); font-size: .8rem; } `;
+const Day = styled(Button)<{ $today: boolean }>`
+  min-height: 3.2rem; padding: .4rem 0; display: flex; flex-direction: column; align-items: center;
+  ${(p) => p.$today && "border: 2px solid var(--accent);"}
+`;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -19,13 +28,13 @@ export default function Calendar() {
 
   return (
     <section>
-      <div className="month">
-        <button onClick={() => move(-1)} aria-label="Previous month">‹</button>
+      <Month>
+        <Button onClick={() => move(-1)} aria-label="Previous month">‹</Button>
         <h2>{month.toLocaleDateString("en-ZA", { month: "long", year: "numeric" })}</h2>
-        <button onClick={() => move(1)} aria-label="Next month">›</button>
-      </div>
+        <Button onClick={() => move(1)} aria-label="Next month">›</Button>
+      </Month>
 
-      <div className="calendar">
+      <Grid>
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
           <span key={d}>{d}</span>
         ))}
@@ -36,21 +45,22 @@ export default function Calendar() {
           const date = `${year}-${pad(index + 1)}-${pad(i + 1)}`;
           const count = tasks.filter((t) => !t.done && t.dueDate === date).length;
           return (
-            <button
+            <Day
               key={date}
-              className={date === today ? "today" : undefined}
+              $today={date === today}
+              $primary={date === selected}
               aria-pressed={date === selected}
               aria-label={`${date}, ${count} open tasks`}
               onClick={() => setSelected(date)}
             >
               {i + 1}
               {count > 0 && <small>{count}</small>}
-            </button>
+            </Day>
           );
         })}
-      </div>
+      </Grid>
 
-      <h2>Due {selected}</h2>
+      <Title>Due {selected}</Title>
       <TaskList view="all" date={selected} onLoad={setTasks} />
     </section>
   );

@@ -1,4 +1,4 @@
 import { Router } from "express";
-import { createNote } from "../controllers/notes.js";
+import { createNote, listNotes } from "../controllers/notes.js";
 
-export default Router().post("/", createNote);
+export default Router().get("/", listNotes).post("/", createNote);

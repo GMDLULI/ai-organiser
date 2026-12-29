@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { importFile } from "../api";
+import { Button, Muted, Row } from "../pages/style/styles";
+
 
 export default function Importer({ onText }: { onText: (text: string) => void }) {
   const [status, setStatus] = useState("");
@@ -55,10 +57,10 @@ export default function Importer({ onText }: { onText: (text: string) => void })
   }
 
   return (
-    <div className="importer">
-      <button type="button" onClick={recording ? stop : start}>
+    <Row>
+      <Button type="button" onClick={recording ? stop : start}>
         {recording ? "⏹ Stop recording" : "🎙 Record voice note"}
-      </button>
+      </Button>
       <label>
         Or choose a file{" "}
         <input
@@ -72,7 +74,7 @@ export default function Importer({ onText }: { onText: (text: string) => void })
           }}
         />
       </label>
-      <p role="status">{status}</p>
-    </div>
+      <Muted role="status">{status}</Muted>
+    </Row>
   );
 }

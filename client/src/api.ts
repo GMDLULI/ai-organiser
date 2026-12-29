@@ -29,3 +29,7 @@ export async function importFile(file: Blob, name: string) {
   if (!res.ok) throw new Error(data?.error ?? "Upload failed. Files must be under 25 MB.");
   return data.text as string;
 }
+
+export const getNotes = () => request<{ id: string; summary: string; text: string; today: string }[]>("/notes");
+export const getFiles = () => request<{ id: string; name: string }[]>("/library");
+export const removeStoredFile = (id: string) => request<void>(`/library/${encodeURIComponent(id)}`, "DELETE");

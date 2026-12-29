@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { saveFile } from "../models/fileStore.js";
 import { toText } from "../services/importFile.js";
 
 export async function importFile(req: Request, res: Response) {
@@ -7,8 +8,10 @@ export async function importFile(req: Request, res: Response) {
   }
 
   try {
-    const text = (await toText(req.body, String(req.query.name ?? ""))).trim();
+    const name = String(req.query.name ?? "");
+    const text = (await toText(req.body, name)).trim();
     if (!text) return res.status(422).json({ error: "No text or speech found in that file." });
+    await saveFile(name, req.body);
     res.json({ text });
   } catch (error) {
     if (error instanceof Error && error.message === "UNSUPPORTED") {

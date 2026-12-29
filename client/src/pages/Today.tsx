@@ -1,5 +1,11 @@
 import TaskList from "../components/TaskList";
+import { Title } from "./style/styles";
 
 export default function Today() {
-  return <TaskList key="today" view="today" />;
+  return (
+    <>
+      <Title>Today</Title>
+      <TaskList key="today" view="today" />
+    </>
+  );
 }
