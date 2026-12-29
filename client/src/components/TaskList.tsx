@@ -2,13 +2,25 @@ import { useCallback, useEffect, useState } from "react";
 import type { Task } from "../../../shared/schemas";
 import { getTasks, removeTask, setDone, todayDate } from "../api";
 
-export default function TaskList({ view }: { view: "all" | "today" }) {
+type Props = {
+  view: "all" | "today";
+  date?: string; // show only tasks due on this date
+  onLoad?: (tasks: Task[]) => void;
+};
+
+export default function TaskList({ view, date, onLoad }: Props) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState("");
 
   const load = useCallback(
-    () => getTasks(view).then(setTasks).catch((e: Error) => setError(e.message)),
-    [view],
+    () =>
+      getTasks(view)
+        .then((loaded) => {
+          setTasks(loaded);
+          onLoad?.(loaded);
+        })
+        .catch((e: Error) => setError(e.message)),
+    [view, onLoad],
   );
 
   useEffect(() => {
@@ -17,12 +29,14 @@ export default function TaskList({ view }: { view: "all" | "today" }) {
 
   const change = (action: Promise<unknown>) => action.then(load).catch((e: Error) => setError(e.message));
 
+  const shown = date ? tasks.filter((t) => t.dueDate === date) : tasks;
+
   return (
     <>
       {error && <p role="alert">{error}</p>}
-      {tasks.length === 0 && <p>Nothing here.</p>}
+      {shown.length === 0 && <p>Nothing here.</p>}
       <ul>
-        {tasks.map((t) => (
+        {shown.map((t) => (
           <li key={t.id}>
             <label>
               <input type="checkbox" checked={t.done} onChange={() => change(setDone(t.id, !t.done))} />{" "}

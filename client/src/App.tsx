@@ -1,9 +1,10 @@
 import { useState } from "react";
 import AddNotes from "./pages/AddNotes";
+import Calendar from "./pages/Calendar";
 import Tasks from "./pages/Tasks";
 import Today from "./pages/Today";
 
-const pages = { "Add notes": AddNotes, Today, Tasks };
+const pages = { "Add notes": AddNotes, Today, Tasks, Calendar };
 
 export default function App() {
   const [name, setName] = useState<keyof typeof pages>("Add notes");
