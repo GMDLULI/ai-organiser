@@ -25,4 +25,5 @@ export type Task = z.infer<typeof ActionItemSchema> & {
   noteId: string;
   done: boolean;
   verified: boolean;
+  doneAt?: string;
 };

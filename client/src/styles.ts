@@ -1,8 +1,8 @@
 import styled, { createGlobalStyle, css } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
-  :root { --bg:#f5f6fa; --card:#fff; --text:#1b2140; --muted:#5d6480; --line:#e0e3ee; --accent:#3b4fb8; --on:#fff; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#12141f; --card:#1c1f2e; --text:#eceef8; --muted:#a4aac4; --line:#303449; --accent:#9aaaff; --on:#12141f; } }
+  :root { --bg:#101e23; --card:#172f38; --text:#f1efe8; --muted:#b3c6cb; --line:#2a4a54; --accent:#ffc857; --on:#101e23; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101e23; --card:#172f38; --text:#f1efe8; --muted:#b3c6cb; --line:#2a4a54; --accent:#ffc857; --on:#101e23; color-scheme: dark; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
   :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }

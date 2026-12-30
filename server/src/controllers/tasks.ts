@@ -13,6 +13,7 @@ export async function updateTask(req: Request, res: Response) {
   const task = db.tasks.find((t) => t.id === req.params.id);
   if (!task || typeof req.body?.done !== "boolean") return res.sendStatus(400);
   task.done = req.body.done;
+  task.doneAt = task.done ? new Date().toLocaleDateString("en-CA") : undefined;
   await write(db);
   res.json(task);
 }
