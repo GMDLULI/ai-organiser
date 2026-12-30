@@ -41,3 +41,10 @@ export async function createNote(req: Request, res: Response) {
     res.status(502).json({ error: "Could not read those notes. Try again in a minute." });
   }
 }
+
+export async function deleteNote(req: Request, res: Response) {
+  const db = await read();
+  db.notes = db.notes.filter((n) => n.id !== req.params.id);
+  await write(db);
+  res.sendStatus(204);
+}

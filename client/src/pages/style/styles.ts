@@ -16,7 +16,12 @@ export const Button = styled.button<{ $primary?: boolean }>`
   ${(p) => p.$primary && css`background: var(--accent); border-color: var(--accent); color: var(--on);`}
 `;
 export const List = styled.ul` list-style: none; padding: 0; display: grid; gap: .75rem; `;
-export const Card = styled.li` background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; overflow-wrap: anywhere; `;
+export const Card = styled.li` 
+  background: var(--card); 
+  border: 1px solid var(--line); 
+  border-radius: .75rem; 
+  padding: 1rem; 
+  overflow-wrap: anywhere; `;
 export const Muted = styled.div` color: var(--muted); font-size: .9rem; margin: .25rem 0 .5rem; `;
 export const Title = styled.h2` margin: 0 0 1rem; `;
 export const Area = styled.textarea` display: block; width: 100%; margin: .5rem 0 .75rem; padding: .9rem; font: inherit; resize: vertical; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); color: var(--text); `;

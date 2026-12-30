@@ -1,9 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Mic, Paperclip, Square } from "lucide-react";
+import styled from "styled-components";
 import { importFile } from "../api";
-import { Button, Muted, Row } from "../pages/style/styles";
+import { IconButton, Muted } from "../styles";
 
+const Row = styled.div` display: flex; gap: .5rem; align-items: center; `;
 
-export default function Importer({ onText }: { onText: (text: string) => void }) {
+type Props = { onText: (text: string) => void; children?: ReactNode };
+
+export default function Importer({ onText, children }: Props) {
+  const picker = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState("");
   const [recording, setRecording] = useState(false);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -56,25 +62,31 @@ export default function Importer({ onText }: { onText: (text: string) => void })
     setRecording(false);
   }
 
+  const micLabel = recording ? "Stop recording" : "Record voice note";
+
   return (
-    <Row>
-      <Button type="button" onClick={recording ? stop : start}>
-        {recording ? "⏹ Stop recording" : "🎙 Record voice note"}
-      </Button>
-      <label>
-        Or choose a file{" "}
+    <>
+      <Row>
+        <IconButton type="button" title={micLabel} aria-label={micLabel} onClick={recording ? stop : start}>
+          {recording ? <Square size={20} /> : <Mic size={20} />}
+        </IconButton>
+        <IconButton type="button" title="Add a document or audio file" aria-label="Add a document or audio file" disabled={recording} onClick={() => picker.current?.click()}>
+          <Paperclip size={20} />
+        </IconButton>
         <input
+          ref={picker}
+          hidden
           type="file"
           accept=".txt,.md,.pdf,.docx,.opus,audio/*"
-          disabled={recording}
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) void send(file, file.name);
             e.target.value = "";
           }}
         />
-      </label>
+        {children}
+      </Row>
       <Muted role="status">{status}</Muted>
-    </Row>
+    </>
   );
 }

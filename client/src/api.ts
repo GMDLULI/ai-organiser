@@ -15,9 +15,18 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
 
 export const addNote = (text: string) =>
   request<{ summary: string; added: number }>("/notes", "POST", { text, today: todayDate() });
-export const getTasks = (view: "all" | "today") => request<Task[]>(`/tasks?view=${view}&today=${todayDate()}`);
-export const setDone = (id: string, done: boolean) => request<Task>(`/tasks/${id}`, "PATCH", { done });
-export const removeTask = (id: string) => request<void>(`/tasks/${id}`, "DELETE");
+
+export const getTasks = (view: "all" | "today") => 
+  request<Task[]>(`/tasks?view=${view}&today=${todayDate()}`);
+
+export const setDone = (id: string, done: boolean) => 
+  request<Task>(`/tasks/${id}`, "PATCH", { done });
+
+export const removeTask = (id: string) => 
+  request<void>(`/tasks/${id}`, "DELETE");
+
+export const removeNotes = (id: string) => 
+  request<void>(`/notes/${id}`, "DELETE");
 
 export async function importFile(file: Blob, name: string) {
   const res = await fetch(`/api/import?name=${encodeURIComponent(name)}`, {
