@@ -2,8 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Mic, Paperclip, Square } from "lucide-react";
 import styled from "styled-components";
 import { importFile } from "../api";
-import { IconButton, Muted } from "../styles";
-
+import { IconButton, Muted } from "../pages/style/styles";
 const Row = styled.div` display: flex; gap: .5rem; align-items: center; `;
 
 type Props = { onText: (text: string) => void; children?: ReactNode };

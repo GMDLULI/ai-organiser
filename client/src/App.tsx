@@ -7,7 +7,8 @@ import Library from "./pages/Library";
 import Notes from "./pages/Notes";
 import Tasks from "./pages/Tasks";
 import Today from "./pages/Today";
-import { GlobalStyle } from "./styles";
+import { GlobalStyle } from "./pages/style/styles";
+
 
 const pages = { Home, Today, Tasks, Calendar, Notes, Library };
 type Name = keyof typeof pages;

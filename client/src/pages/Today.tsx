@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import styled from "styled-components";
+import { useUser } from "../user";
 import type { Task } from "../../../shared/schemas";
 import { getTasks, setDone, todayDate } from "../api";
-import { COLOURS, Muted, Bar, Stats, Stat, Focus, Heading, Row, Avatar } from "./style/todayStyle";
+import { Muted, Bar, Stats, Stat, Focus, Heading, Row, Avatar, COLOURS } from "./style/todayStyle";
 
-const NAME = "Gugu";
+
 
 
 export default function Today() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState("");
+  const { name } = useUser();
 
   const load = useCallback(() => getTasks("all").then(setTasks).catch((e: Error) => setError(e.message)), []);
   useEffect(() => {
@@ -40,7 +41,7 @@ export default function Today() {
 
   return (
     <section>
-      <h1>{greeting} {NAME}</h1>
+      <h1>{greeting} {name}</h1>
       <Muted>
         {new Date().toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" })} · {done} done today · {remaining} remaining
       </Muted>

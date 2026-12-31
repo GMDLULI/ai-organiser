@@ -3,7 +3,7 @@ import { LoaderCircle, Send } from "lucide-react";
 import styled from "styled-components";
 import { addNote } from "../api";
 import Importer from "../components/Importer";
-import { IconButton, Muted, Title } from "../styles";
+import { IconButton, Muted, Title } from "./style/styles";
 
 const Area = styled.textarea`
   display: block; width: 100%; margin-bottom: .75rem; padding: .9rem; font: inherit; resize: vertical;
